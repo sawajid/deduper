@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
+  <title>Deduper</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Tab bar -->
+  <nav id="tab-bar">
+    <button class="tab active" data-panel="scan-area">Scan</button>
+    <button class="tab" data-panel="history-panel">History</button>
+    <button class="tab" data-panel="compare-panel">Compare</button>
+    <button class="tab" data-panel="settings-panel">Settings</button>
+  </nav>
+
+  <!-- ── SCAN AREA (config → progress → results) ── -->
+  <div id="scan-area" class="tab-content">
+
+    <!-- Config panel -->
+    <div id="config-panel" class="panel">
+      <div class="row">
+        <label>Folder</label>
+        <div class="folder-row">
+          <input id="folder-path" type="text" readonly placeholder="Select a folder to scan..." />
+          <button id="btn-browse">Browse</button>
+        </div>
+      </div>
+
+      <div class="row size-filter">
+        <label>Size filter</label>
+        <div class="size-inputs">
+          <input id="min-size" type="text" placeholder="Min (e.g. 1 MB)" />
+          <span>to</span>
+          <input id="max-size" type="text" placeholder="Max (e.g. 500 MB)" />
+        </div>
+        <div id="size-error" class="error hidden"></div>
+      </div>
+
+      <div class="row">
+        <label class="checkbox-label">
+          <input id="chk-name-dupes" type="checkbox" />
+          Find name duplicates
+        </label>
+      </div>
+
+      <button id="btn-scan" disabled>Scan</button>
+    </div>
+
+    <!-- Progress panel -->
+    <div id="progress-panel" class="panel hidden">
+      <h2>Scanning…</h2>
+      <div class="spinner"></div>
+      <p id="progress-count">0 files found</p>
+      <button id="btn-cancel">Cancel</button>
+    </div>
+
+    <!-- Results panel -->
+    <div id="results-panel" class="panel hidden">
+      <div id="results-summary"></div>
+      <div id="save-bar">
+        <button id="btn-save-history">Save to History</button>
+        <span id="save-status"></span>
+      </div>
+      <div id="sort-bar" style="display:none">
+        <label for="sort-order">Sort by:</label>
+        <select id="sort-order">
+          <option value="desc">Largest first</option>
+          <option value="asc">Smallest first</option>
+        </select>
+      </div>
+      <div id="results-list"></div>
+      <div id="name-dupes-section" class="hidden">
+        <h3 id="name-dupes-heading" class="section-heading"></h3>
+        <div id="name-dupes-list"></div>
+      </div>
+      <button id="btn-new-scan">New Scan</button>
+    </div>
+
+  </div><!-- /scan-area -->
+
+  <!-- ── HISTORY PANEL ── -->
+  <div id="history-panel" class="tab-content hidden">
+    <h2>Scan History</h2>
+    <div id="history-list"></div>
+  </div>
+
+  <!-- ── COMPARE PANEL ── -->
+  <div id="compare-panel" class="tab-content hidden">
+    <h2>Cross-Drive Comparison</h2>
+    <p class="compare-hint">Select two or more saved scans to find duplicate files across different locations.</p>
+    <div id="compare-checklist"></div>
+    <button id="btn-compare" disabled>Compare</button>
+    <div id="compare-results"></div>
+  </div>
+
+  <!-- ── PATH ERROR BANNER ── -->
+  <div id="path-error-banner" class="hidden">
+    <span id="path-error-msg"></span>
+    <button id="btn-banner-settings">Open Settings</button>
+  </div>
+
+  <!-- ── SETTINGS PANEL ── -->
+  <div id="settings-panel" class="tab-content hidden">
+    <h2>Settings</h2>
+
+    <section id="history-path-section">
+      <h3>Scan History Location</h3>
+      <p class="section-hint">Where scan history files are stored. Changing this does not move existing history.</p>
+      <div class="folder-row">
+        <input id="history-path-input" type="text" readonly placeholder="Loading…" />
+        <button id="btn-browse-history">Browse</button>
+      </div>
+      <div id="history-path-error" class="error hidden"></div>
+      <div id="history-path-success" class="success-msg hidden"></div>
+    </section>
+
+    <section id="ignored-types-section">
+      <h3>Ignored Types</h3>
+      <p class="section-hint">Files with these extensions are excluded from all future scans.</p>
+      <div id="ignored-types-list"></div>
+    </section>
+
+    <section id="ignored-files-section">
+      <h3>Ignored Files</h3>
+      <p class="section-hint">These specific files are excluded from all future scans.</p>
+      <div id="ignored-files-list"></div>
+    </section>
+
+    <section id="ignored-folders-section">
+      <h3>Ignored Folders</h3>
+      <p class="section-hint">All files inside these folders are excluded from all future scans.</p>
+      <div id="ignored-folders-list"></div>
+    </section>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
